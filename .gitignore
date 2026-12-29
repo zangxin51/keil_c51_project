@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# CLion / JetBrains（本机配置，含本机 ST-LINK 路径和 workspace 状态）
+# 新克隆后请按 AGENTS.md 第 4 节设置 all → Executable
+.idea/
+*.iml
+cmake-build-*/
+compile_commands.json
+.cache/
+.clangd/
+.vscode/
+
+# CubeMX / GCC 编译产物
+build/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.a
+*.out
+
+# 临时文件
+*.swp
+*~
+*.bak

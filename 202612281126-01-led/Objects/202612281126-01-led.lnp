@@ -1,0 +1,3 @@
+".\Objects\main.obj" 
+TO ".\Objects\202612281126-01-led" 
+PRINT(".\Listings\202612281126-01-led.m51") RAMSIZE(256) 
