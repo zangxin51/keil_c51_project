@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 # 不使用 CMake 原生 C 编译器
-project(stc51 C)
+project(cmake-keil5-202612291501-7segment-led C)
 # ==========================================
 # 1. Keil C51 配置
 # ==========================================
