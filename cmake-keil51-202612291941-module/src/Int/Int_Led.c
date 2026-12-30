@@ -2,7 +2,7 @@
 #include <Com/Com_Delay.h>
 
 
-#define LED_ENABLE P34
+#define LED_ENABLE P34 /*led enable*/
 #define LED_ENABLE_ON 1
 #define LED_ENABLE_OFF 0
 #define LED_PIN P0
