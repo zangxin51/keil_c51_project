@@ -26,7 +26,7 @@ endforeach()
 # 2. STC89C52 配置
 # ==========================================
 
-set(STC_PORT "COM4" CACHE STRING "STC MCU serial port")
+set(STC_PORT "COM5" CACHE STRING "STC MCU serial port")
 
 set(STC_PROTOCOL "stc89" CACHE STRING "STC protocol")
 

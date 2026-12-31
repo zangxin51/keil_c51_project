@@ -6,6 +6,7 @@
 
 // 0的字模就是0x3f
 // 数字0-9的字模分别对应到数组索引的0-9后续使用
+// code(flash) /data(内部ram)
 static code u8 segments_code[10] = {
     0x3F,   // 0: A B C D E F
     0x06,   // 1: B C
@@ -62,40 +63,12 @@ void Int_Seg_SaveIntegerNumToBuf(u32 num) {
 /**
  * 刷新数码管显存到数码管显示
  */
-// void Int_Seg_Refresh() {
-//     u8 i;
-//     for (i=0;i<8;i++) {
-//         /*读取最高位是否有小数点*/
-//         seg_showSegmentLedByCode(i);
-//         Delay(1);
-//     }
-// }
-
-void Int_Seg_Refresh(void)
-{
-    static u8 pos = 0;
-
-    // 关闭所有数码管
-    P36 = 1;
-
-    // 关闭段选
-    P0 = 0x00;
-
-    // 设置位选
-    P1 &= 0xC7;
-    P1 |= (pos << 3);
-
-    // 设置段选
-    P0 = segments_buffer[pos];
-
-    // 打开数码管
-    P36 = 0;
-
-    pos++;
-
-    if (pos >= 8)
-    {
-        pos = 0;
+void Int_Seg_Refresh() {
+    u8 i;
+    for (i=0;i<8;i++) {
+        /*读取最高位是否有小数点*/
+        seg_showSegmentLedByCode(i);
+        DelayUs(50); // 关键参数：延时
     }
 }
 
@@ -122,7 +95,7 @@ void Int_Seg_Refresh(void)
 // 开启使能
 void Int_Seg_Init(void) {
     P36=0x00; //使能
-    P0 = 0x00; // 清屏
+    P0 = 0x00; //给低电平 默认不显示任何数字
 }
 
 void Int_Seg_SaveFloatNumToBuf(float val) {
