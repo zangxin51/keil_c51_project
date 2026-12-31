@@ -6,7 +6,7 @@
 
 // 0的字模就是0x3f
 // 数字0-9的字模分别对应到数组索引的0-9后续使用
-static code u8 segments_code[10] = {
+static data u8 segments_code[10] = {
     0x3F,   // 0: A B C D E F
     0x06,   // 1: B C
     0x5B,   // 2: A B D E G
