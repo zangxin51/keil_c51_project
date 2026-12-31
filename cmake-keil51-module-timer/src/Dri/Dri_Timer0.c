@@ -25,7 +25,7 @@ void Dri_Timer0_ISP(void) interrupt 1 {
     TL0 = 102;
     TH0 = 252;
     count++;
-    if (count >=500) {
+    if (count >=500) { /*500ms 让led改变状态一次*/
         P00 = ~P00;
         count = 0;
     }
