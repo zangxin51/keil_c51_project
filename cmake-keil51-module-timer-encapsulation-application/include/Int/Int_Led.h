@@ -4,5 +4,7 @@
 void Int_Led_Init();
 
 void Int_Led_flashLed();
+void Int_Led_FlowLedByTimer(void);
+
 
 #endif //CMAKE_KEIL51_202612291941_MODULE_INT_LED_H

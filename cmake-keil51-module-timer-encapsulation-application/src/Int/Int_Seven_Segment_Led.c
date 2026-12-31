@@ -51,10 +51,14 @@ void Int_Seg_SaveIntegerNumToBuf(u32 num) {
 void Int_Seg_Refresh() {
     u8 i;
     for (i=0;i<8;i++) {
-        /*读取最高位是否有小数点*/
         seg_showSegmentLedByCode(i);
         DelayUs(30);
     }
+}
+
+void Int_Seg_RefreshByTimer(void) {
+    static u8 i;
+    seg_showSegmentLedByCode(i++%8);
 }
 
 /**
